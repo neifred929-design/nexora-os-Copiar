@@ -1,0 +1,29 @@
+NEXORA OS — ATUALIZAÇÕES DO WINDOWS
+
+Este pacote configura o repositório neifred929-design/nexora-os-Copiar para publicar novas versões automaticamente pelo GitHub Actions.
+
+COMO FUNCIONA
+1. Faça as alterações nos arquivos do projeto.
+2. Envie/registre os arquivos atualizados na branch main do GitHub.
+3. O GitHub Actions compila o instalador e publica uma nova GitHub Release automaticamente.
+4. No Nexora OS instalado, clique em “Verificar atualização”. Quando uma versão nova estiver disponível, ela será baixada e o aplicativo oferecerá a instalação.
+
+IMPORTANTE SOBRE VERSÕES
+- A versão atual deste pacote foi definida como 1.0.1, supondo que o instalador anterior era 1.0.0.
+- Para cada publicação futura, aumente a versão em package.json (por exemplo, 1.0.2, 1.0.3...).
+- Não reutilize uma versão já publicada.
+- O atualizador verifica as GitHub Releases; o instalador antigo não recebe mudanças enquanto uma nova versão não for publicada.
+
+CONFIGURAÇÃO DO REPOSITÓRIO
+- Conta: neifred929-design
+- Repositório: nexora-os-Copiar
+- Branch configurada no workflow: main
+- O workflow usa o GITHUB_TOKEN automático do GitHub Actions, com permissão contents: write. Não coloque token pessoal no código.
+
+LIMITAÇÃO DO BOTÃO NO APP
+O botão dentro do aplicativo verifica/baixa atualizações. Ele não pode publicar o próprio código-fonte: primeiro as alterações precisam chegar ao repositório. Depois disso, a publicação é automática pelo workflow, sem precisar abrir Actions e clicar em “Run workflow”.
+
+DADOS LOCAIS
+O atualizador do Electron normalmente substitui os arquivos do programa, não a pasta de dados do usuário. Mesmo assim, mantenha backups periódicos dos dados importantes.
+
+Se a branch padrão do repositório não for main, ajuste o nome da branch no arquivo .github/workflows/build-windows.yml.
