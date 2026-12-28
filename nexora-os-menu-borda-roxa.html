@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora OS</title>
+<style>
+
+/* NEXORA PREMIUM EXPERIENCE */
+:root{--bg:#08090f;--panel:#11121c;--panel2:#171827;--line:rgba(164,145,255,.14);--text:#f5f3ff;--muted:#9291a8;--purple:#9b7bff;--purple2:#6f4df6;--green:#54e0b0;--red:#ff718e;--gold:#f5c878}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 72% -12%,rgba(111,77,246,.19),transparent 36%),radial-gradient(ellipse at 0% 70%,rgba(73,48,150,.10),transparent 35%),var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;letter-spacing:.01em}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:11px;padding:10px 15px;background:linear-gradient(135deg,#9a7aff,#704cf0);color:white;font-weight:650;box-shadow:0 7px 22px rgba(112,76,240,.2);transition:.22s ease}button:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(142,111,255,.34);filter:brightness(1.09)}button:active{transform:scale(.97)}button.secondary{background:rgba(255,255,255,.045);border-color:var(--line);color:#dcd7f5;box-shadow:none}button.secondary:hover{background:rgba(155,123,255,.12);border-color:rgba(155,123,255,.4)}button.danger{background:rgba(255,83,117,.1);border-color:rgba(255,83,117,.18);color:#ff9bad;box-shadow:none}
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}.side{background:rgba(10,10,17,.88);backdrop-filter:blur(24px);border-right:1px solid rgba(255,255,255,.065);padding:27px 17px 20px;display:flex;flex-direction:column;gap:34px;position:sticky;top:0;height:100vh;z-index:5}
+.brand{display:flex;gap:12px;align-items:center;padding:0 9px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#b69aff,#6946e8 72%);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 0 30px rgba(142,111,255,.36),inset 0 1px 0 #ffffff75}.brand b{letter-spacing:3px;font-size:14px}.brand small{display:block;color:#77758e;font-size:9px;letter-spacing:2.1px;margin-top:4px}
+.nav{display:grid;gap:7px}.nav button{background:transparent;color:#85839b;text-align:left;font-weight:550;box-shadow:none;border:1px solid transparent;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px}.nav button:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.65;box-shadow:0 0 0 4px rgba(255,255,255,.025)}.nav button.active,.nav button:hover{background:linear-gradient(100deg,rgba(143,111,255,.19),rgba(143,111,255,.045));color:#c9baff;border-color:rgba(155,123,255,.16);transform:translateX(3px);box-shadow:inset 2px 0 #a58aff}.side-note{margin-top:auto;color:#6f6d83;font-size:10px;line-height:1.7;padding:13px;border:1px solid rgba(255,255,255,.055);border-radius:12px;background:rgba(255,255,255,.018)}
+main{padding:34px clamp(20px,3.4vw,54px) 55px;max-width:1660px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:16px}.top h1{margin:0;font-size:27px;font-weight:680;letter-spacing:-.8px}.sub{color:var(--muted);margin-top:7px;font-size:13px}.pill{border:1px solid rgba(155,123,255,.2);border-radius:99px;padding:8px 12px;color:#b9a9ff;font-size:10px;letter-spacing:1.1px;background:rgba(130,98,255,.07)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,rgba(25,24,39,.94),rgba(15,16,26,.96));border:1px solid rgba(174,154,255,.105);border-radius:19px;padding:20px;box-shadow:0 12px 38px rgba(0,0,0,.15);transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden}.card:hover{transform:translateY(-4px);border-color:rgba(164,137,255,.34);box-shadow:0 17px 42px rgba(0,0,0,.25),0 0 28px rgba(119,83,235,.08)}.metric{font-size:27px;font-weight:760;margin-top:10px;letter-spacing:-.8px}.muted{color:var(--muted)}.section{margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.section-head h2,.card h2{font-size:15px;margin:0;font-weight:650;letter-spacing:-.2px}.two{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px;border-radius:13px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.045);transition:.2s}.item:hover{background:rgba(155,123,255,.07);border-color:rgba(155,123,255,.17);transform:translateX(3px)}.item strong{display:block;font-size:13px}.item small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.tag{font-size:10px;border-radius:99px;padding:6px 9px;background:rgba(155,123,255,.12);color:#c5b7ff;white-space:nowrap;border:1px solid rgba(155,123,255,.12)}.tag.green{background:rgba(54,218,169,.1);color:#72eac5;border-color:rgba(54,218,169,.14)}.tag.orange{background:rgba(245,200,120,.1);color:#f4ce8e;border-color:rgba(245,200,120,.14)}
+input,select,textarea{width:100%;background:#0c0d16;border:1px solid rgba(174,154,255,.14);border-radius:11px;color:var(--text);padding:12px;outline:none;transition:.2s}input:focus,select:focus,textarea:focus{border-color:#9b7bff;box-shadow:0 0 0 3px rgba(155,123,255,.12)}label{display:block;color:#aaa6bd;font-size:11px;margin:12px 0 7px}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.form .full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.bar{height:7px;border-radius:9px;background:#29263a;overflow:hidden;margin-top:10px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#7452ed,#b39aff);border-radius:9px;box-shadow:0 0 12px #8d6aff88;transition:width .8s cubic-bezier(.2,.8,.2,1)}.chat{height:330px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px;background:#0b0c15;border:1px solid var(--line);border-radius:14px}.bubble{padding:12px 14px;border-radius:13px;max-width:88%;line-height:1.55}.bot{background:#1b1a2a;align-self:flex-start;border:1px solid #ffffff0b}.user{background:linear-gradient(135deg,#7656df,#5034b2);align-self:flex-end}.chatrow{display:flex;gap:8px;margin-top:10px}.chatrow input{flex:1}.empty{color:var(--muted);text-align:center;padding:28px;font-size:12px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:27px 29px;margin-bottom:17px;background:radial-gradient(ellipse at 85% 20%,rgba(142,111,255,.28),transparent 36%),linear-gradient(115deg,#201a36,#151322 58%,#171326);border:1px solid rgba(174,154,255,.2);border-radius:21px;position:relative;overflow:hidden}.hero:after{content:"N";position:absolute;right:10%;top:-55px;font-size:220px;font-weight:900;color:#ffffff08;pointer-events:none}.hero-kicker{color:#c0adff;text-transform:uppercase;letter-spacing:2px;font-size:9px;font-weight:700}.hero h2{font-size:23px;letter-spacing:-.7px;margin:9px 0 6px}.hero p{color:#aaa4c0;margin:0;font-size:12px}.hero .hero-action{position:relative;z-index:1;white-space:nowrap}
+.metric-card{min-height:125px}.metric-top{display:flex;justify-content:space-between;align-items:center;color:#aaa6bd;font-size:11px}.metric-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:rgba(155,123,255,.13);color:#c4b3ff;font-size:15px}.metric-foot{font-size:10px;color:#77758d;margin-top:8px}.metric-foot em{color:#6de0b9;font-style:normal}.dashboard-charts{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.8fr);gap:16px;margin-top:17px}.chart-card{min-height:290px}.chart-wrap{height:185px;margin-top:12px;position:relative}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-labels{display:flex;justify-content:space-between;color:#77758c;font-size:10px;margin-top:2px}.chart-legend{display:flex;gap:15px;color:#9995ad;font-size:10px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#a58aff}.donut-area{display:flex;align-items:center;justify-content:center;gap:23px;padding:18px 0}.donut{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#9d7cff 0deg,#9d7cff 0deg,#29253b 0deg)}.donut:before{content:"";position:absolute;inset:12px;background:#151421;border-radius:50%}.donut-center{position:relative;text-align:center}.donut-center b{display:block;font-size:24px}.donut-center small{font-size:9px;color:#89859e}.legend-list{display:grid;gap:12px;font-size:10px;color:#a6a1b8}.legend-list span{display:flex;align-items:center;gap:8px}.legend-list i{width:7px;height:7px;border-radius:50%;display:inline-block;background:#9d7cff}.legend-list span:nth-child(2) i{background:#6bceaf}.legend-list span:nth-child(3) i{background:#e5b66d}.insight-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.insight{padding:15px 17px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.055)}.insight small{color:#89859e;font-size:10px}.insight b{display:block;margin-top:7px;font-size:14px}.chart-empty{height:100%;display:grid;place-items:center;color:#77758c;font-size:11px}
+.page{animation:pageIn .35s ease both}@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.metric-card{animation:rise .5s both}.metric-card:nth-child(2){animation-delay:.06s}.metric-card:nth-child(3){animation-delay:.12s}.metric-card:nth-child(4){animation-delay:.18s}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+#nexora-update-wrap{top:auto!important;bottom:16px!important;right:18px!important;background:rgba(17,18,28,.92);border:1px solid rgba(155,123,255,.2);border-radius:13px;padding:7px 8px 7px 12px;backdrop-filter:blur(18px);box-shadow:0 10px 30px #0006}
+#nexora-update-btn{border:1px solid #8f70ff55!important;background:#241d3c!important;color:#e9e1ff!important;border-radius:9px!important;padding:8px 11px!important;box-shadow:none!important}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-charts{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:relative;height:auto;padding:15px;border-right:0;border-bottom:1px solid var(--line);gap:15px}.brand{padding:3px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.side-note{display:none}main{padding:22px 15px}.top{margin-bottom:20px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:9px}.form{grid-template-columns:1fr}.form .full{grid-column:auto}.top h1{font-size:22px}.hero{padding:20px;align-items:flex-start;flex-direction:column}.hero h2{font-size:20px}.insight-row{grid-template-columns:1fr}.metric{font-size:21px}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* NEXORA NEON PURPLE — acabamento em TODAS as áreas */
+:root{
+ --purple:#b18cff;--purple2:#8757ff;--neon:#a879ff;
+ --line:rgba(174,126,255,.24);
+}
+body{
+ background:
+  radial-gradient(ellipse at 78% 5%,rgba(133,76,255,.20),transparent 31%),
+  radial-gradient(ellipse at 8% 42%,rgba(105,48,214,.13),transparent 34%),
+  radial-gradient(ellipse at 85% 88%,rgba(143,73,255,.09),transparent 27%),
+  #08070e;
+}
+.side{background:linear-gradient(180deg,rgba(13,10,23,.97),rgba(9,9,16,.96));border-right:1px solid rgba(169,115,255,.2);box-shadow:8px 0 40px rgba(77,39,145,.08)}
+.logo{background:linear-gradient(145deg,#d1b7ff 0%,#a36cff 38%,#682bdb 100%);box-shadow:0 0 14px #a46cffaa,0 0 36px #8745ff66,inset 0 1px 0 #fff9}
+.brand b{color:#f5edff;text-shadow:0 0 18px #a879ff55}
+.nav button.active,.nav button:hover{
+ color:#e3d5ff;background:linear-gradient(100deg,rgba(149,86,255,.27),rgba(112,57,214,.09));
+ border-color:rgba(180,133,255,.34);box-shadow:inset 2px 0 #bd8aff,0 0 20px rgba(142,80,255,.13),inset 0 0 18px rgba(151,92,255,.06)
+}
+.nav button.active:before{background:#c49aff;box-shadow:0 0 8px #bb8aff,0 0 16px #9855ff}
+.top{position:relative;padding-bottom:17px;border-bottom:1px solid rgba(168,112,255,.14)}
+.top:after{content:"";position:absolute;bottom:-1px;left:0;width:112px;height:2px;background:linear-gradient(90deg,#c09aff,transparent);box-shadow:0 0 12px #a56cff}
+.top h1{text-shadow:0 0 24px rgba(172,124,255,.19)}
+.pill{background:rgba(126,65,226,.14);border-color:rgba(180,130,255,.34);color:#d4bcff;box-shadow:0 0 18px rgba(138,77,255,.13),inset 0 0 12px rgba(163,105,255,.06)}
+.card{
+ background:linear-gradient(145deg,rgba(26,20,42,.96),rgba(14,13,24,.98));
+ border-color:rgba(170,126,255,.20);
+ box-shadow:0 12px 36px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.025);
+}
+.card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(ellipse at 0% 0%,rgba(151,91,255,.10),transparent 45%);
+ opacity:.8
+}
+.card:hover{
+ border-color:rgba(190,145,255,.53);
+ box-shadow:0 18px 44px rgba(0,0,0,.32),0 0 26px rgba(135,75,255,.18),inset 0 0 24px rgba(139,80,255,.045)
+}
+.card h2{color:#f0eaff}
+.section-head{position:relative}
+.section-head h2:after{
+ content:"";display:block;width:28px;height:2px;margin-top:8px;border-radius:5px;
+ background:linear-gradient(90deg,#bd91ff,#7841e8);box-shadow:0 0 9px #a56cff
+}
+.hero{border-color:rgba(183,137,255,.4);background:radial-gradient(ellipse at 85% 18%,rgba(170,101,255,.37),transparent 38%),linear-gradient(115deg,#27183e,#171126 58%,#211331);box-shadow:0 15px 42px rgba(65,32,115,.22),inset 0 1px 0 #ffffff10}
+.hero-kicker{color:#d2b7ff;text-shadow:0 0 12px #ad79ff88}
+.hero h2{text-shadow:0 0 24px rgba(184,139,255,.22)}
+button:not(.secondary):not(.danger){
+ background:linear-gradient(120deg,#b18aff,#8a4eff 55%,#7134db);
+ border-color:rgba(213,183,255,.25);
+ box-shadow:0 0 0 1px rgba(170,115,255,.10),0 7px 24px rgba(132,65,255,.32),0 0 18px rgba(151,83,255,.16);
+}
+button:not(.secondary):not(.danger):hover{box-shadow:0 0 0 1px #d1b4ff55,0 10px 30px rgba(151,83,255,.48),0 0 28px rgba(163,101,255,.3)}
+button.secondary{border-color:rgba(170,126,255,.27);background:rgba(131,82,204,.10);color:#d9c9ff}
+button.secondary:hover{border-color:#b78aff;background:rgba(145,83,255,.2);box-shadow:0 0 18px rgba(149,85,255,.16)}
+input,select,textarea{background:rgba(10,8,18,.82);border-color:rgba(169,126,255,.23);color:#f4edff}
+input:hover,select:hover,textarea:hover{border-color:rgba(177,133,255,.42)}
+input:focus,select:focus,textarea:focus{border-color:#b78aff;box-shadow:0 0 0 3px rgba(157,91,255,.17),0 0 18px rgba(153,85,255,.16)}
+label{color:#c0afd9}
+.item{background:linear-gradient(100deg,rgba(119,72,179,.09),rgba(255,255,255,.018));border-color:rgba(170,126,255,.13)}
+.item:hover{background:linear-gradient(100deg,rgba(144,79,255,.17),rgba(113,69,171,.07));border-color:rgba(190,145,255,.38);box-shadow:0 0 20px rgba(139,79,255,.10)}
+.tag{background:rgba(144,88,255,.18);border-color:rgba(181,135,255,.24);color:#d9c5ff;box-shadow:0 0 12px rgba(143,83,255,.08)}
+.metric-icon{background:linear-gradient(145deg,rgba(174,129,255,.25),rgba(109,60,211,.18));border:1px solid rgba(193,151,255,.25);color:#ddcaff;box-shadow:0 0 16px rgba(151,86,255,.15)}
+.bar{background:#292039}.bar span{background:linear-gradient(90deg,#7d43ec,#c39aff,#985cff);box-shadow:0 0 12px #a66cff,0 0 24px #8c4bff77}
+.donut{filter:drop-shadow(0 0 12px rgba(156,91,255,.28))}
+.chat{background:linear-gradient(145deg,#0d0a17,#100d1b);border-color:rgba(174,126,255,.24);box-shadow:inset 0 0 30px rgba(133,69,255,.05)}
+.bot{background:rgba(134,84,202,.15);border-color:rgba(179,132,255,.2)}
+.user{background:linear-gradient(135deg,#a16cff,#7138d8);box-shadow:0 5px 18px rgba(137,69,255,.22)}
+.insight{background:linear-gradient(120deg,rgba(128,73,199,.13),rgba(255,255,255,.02));border-color:rgba(174,126,255,.18)}
+.insight b{color:#e8dcff;text-shadow:0 0 15px rgba(177,130,255,.13)}
+.page:not(#dashboard)>.card:first-child{border-top-color:rgba(190,145,255,.45)}
+.page:not(#dashboard)>.card:first-child:after{
+ content:"";position:absolute;left:20px;top:0;width:74px;height:2px;
+ background:linear-gradient(90deg,#c59cff,transparent);box-shadow:0 0 13px #a96cff;
+}
+#nexora-update-wrap{border-color:rgba(184,133,255,.36)!important;box-shadow:0 0 24px rgba(130,69,255,.2),0 10px 30px #0008!important}
+#nexora-update-btn{background:linear-gradient(120deg,#9e6cff,#7137d4)!important;border-color:#c19aff66!important;box-shadow:0 0 17px rgba(155,90,255,.24)!important}
+@keyframes neonBreath{0%,100%{box-shadow:0 0 12px rgba(153,90,255,.12)}50%{box-shadow:0 0 23px rgba(153,90,255,.23)}}
+.metric-icon,.logo{animation:neonBreath 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.metric-icon,.logo{animation:none}}
+
+
+/* REFINO: base escura neutra + neon violeta apenas nos detalhes */
+:root{
+ --bg:#08090f;--panel:#11121c;--panel2:#171827;
+ --line:rgba(164,145,255,.14);--text:#f5f3ff;--muted:#9291a8;
+ --purple:#9b7bff;--purple2:#6f4df6;--neon:#a879ff;
+}
+body{
+ background:
+  radial-gradient(ellipse at 76% -12%,rgba(111,77,246,.13),transparent 34%),
+  radial-gradient(ellipse at 0% 70%,rgba(73,48,150,.055),transparent 35%),
+  #08090f;
+}
+.side{
+ background:rgba(10,10,17,.94);
+ border-right:1px solid rgba(255,255,255,.065);
+ box-shadow:none;
+}
+.logo{
+ background:linear-gradient(145deg,#a98aff,#7048e8 72%);
+ box-shadow:0 0 22px rgba(142,111,255,.25),inset 0 1px 0 #ffffff75;
+}
+.brand b{ text-shadow:none;color:#f5f3ff }
+.nav button{color:#85839b}
+.nav button.active,.nav button:hover{
+ background:linear-gradient(100deg,rgba(143,111,255,.16),rgba(143,111,255,.025));
+ color:#c9baff;
+ border-color:rgba(155,123,255,.18);
+ box-shadow:inset 2px 0 #a58aff,0 0 14px rgba(142,80,255,.055);
+}
+.nav button.active:before{background:#a58aff;box-shadow:0 0 8px #a58aff}
+.top{border-bottom:1px solid rgba(255,255,255,.065)}
+.top:after{height:1px;width:74px;background:linear-gradient(90deg,#a98aff,transparent);box-shadow:0 0 8px #a56cff88}
+.pill{
+ background:rgba(130,98,255,.07);
+ border-color:rgba(155,123,255,.2);
+ color:#b9a9ff;box-shadow:none;
+}
+.card{
+ background:linear-gradient(145deg,rgba(25,24,39,.96),rgba(15,16,26,.98));
+ border-color:rgba(174,154,255,.105);
+ box-shadow:0 12px 38px rgba(0,0,0,.17);
+}
+.card:before{
+ background:radial-gradient(ellipse at 0% 0%,rgba(151,91,255,.045),transparent 45%);
+}
+.card:hover{
+ border-color:rgba(164,137,255,.34);
+ box-shadow:0 17px 42px rgba(0,0,0,.25),0 0 22px rgba(119,83,235,.075);
+}
+.card h2{color:#f5f3ff}
+.section-head h2:after{display:none}
+.hero{
+ border-color:rgba(174,154,255,.2);
+ background:radial-gradient(ellipse at 85% 20%,rgba(142,111,255,.23),transparent 36%),linear-gradient(115deg,#201a36,#151322 58%,#171326);
+ box-shadow:0 15px 42px rgba(65,32,115,.14),inset 0 1px 0 #ffffff0b;
+}
+.hero-kicker{color:#c0adff;text-shadow:none}
+.hero h2{text-shadow:none}
+button:not(.secondary):not(.danger){
+ background:linear-gradient(135deg,#9a7aff,#704cf0);
+ border:1px solid transparent;
+ color:white;
+ box-shadow:0 7px 22px rgba(112,76,240,.2);
+}
+button:not(.secondary):not(.danger):hover{
+ box-shadow:0 10px 28px rgba(142,111,255,.34);
+ filter:brightness(1.09);
+}
+button.secondary{
+ background:rgba(255,255,255,.045);
+ border-color:rgba(164,145,255,.14);
+ color:#dcd7f5;
+ box-shadow:none;
+}
+button.secondary:hover{
+ background:rgba(155,123,255,.12);
+ border-color:rgba(155,123,255,.4);
+ box-shadow:none;
+}
+input,select,textarea{
+ background:#0c0d16;
+ border-color:rgba(174,154,255,.14);
+ color:var(--text);
+}
+input:hover,select:hover,textarea:hover{border-color:rgba(174,154,255,.25)}
+input:focus,select:focus,textarea:focus{
+ border-color:#9b7bff;
+ box-shadow:0 0 0 3px rgba(155,123,255,.12);
+}
+label{color:#aaa6bd}
+.item{
+ background:rgba(255,255,255,.028);
+ border-color:rgba(255,255,255,.045);
+ box-shadow:none;
+}
+.item:hover{
+ background:rgba(155,123,255,.07);
+ border-color:rgba(155,123,255,.17);
+ box-shadow:none;
+}
+.tag{
+ background:rgba(155,123,255,.12);
+ border-color:rgba(155,123,255,.12);
+ color:#c5b7ff;box-shadow:none;
+}
+.metric-icon{
+ background:rgba(155,123,255,.13);
+ border:0;color:#c4b3ff;box-shadow:none;
+ animation:none;
+}
+.bar{background:#29263a}
+.bar span{
+ background:linear-gradient(90deg,#7452ed,#b39aff);
+ box-shadow:0 0 12px #8d6aff88;
+}
+.donut{filter:none}
+.chat{
+ background:#0b0c15;
+ border-color:rgba(164,145,255,.14);
+ box-shadow:none;
+}
+.bot{
+ background:#1b1a2a;
+ border-color:#ffffff0b;
+}
+.user{
+ background:linear-gradient(135deg,#7656df,#5034b2);
+ box-shadow:none;
+}
+.insight{
+ background:rgba(255,255,255,.025);
+ border-color:rgba(255,255,255,.055);
+}
+.insight b{color:#e8e4f7;text-shadow:none}
+#nexora-update-wrap{
+ border-color:rgba(155,123,255,.2)!important;
+ box-shadow:0 10px 30px #0006!important;
+}
+#nexora-update-btn{
+ background:#241d3c!important;
+ border:1px solid #8f70ff55!important;
+ color:#e9e1ff!important;
+ box-shadow:none!important;
+}
+.logo{animation:none}
+
+
+/* SIDEBAR SIGNATURE — navegação com identidade própria */
+.app{grid-template-columns:270px minmax(0,1fr)}
+.side{
+ width:270px;padding:25px 16px 17px;gap:0;
+ background:linear-gradient(180deg,rgba(11,11,19,.985),rgba(9,9,15,.98));
+ border-right:1px solid rgba(255,255,255,.055);
+ box-shadow:16px 0 50px rgba(0,0,0,.12);
+}
+.brand{padding:2px 8px 23px;gap:11px;position:relative}
+.logo{width:39px;height:39px;border-radius:13px;font-size:19px;flex:none}
+.brand-copy b{font-size:13px;letter-spacing:3.3px}
+.brand-copy small{display:block;color:#77758e;font-size:8px;letter-spacing:1.7px;margin-top:4px}
+.brand-mark{margin-left:auto;color:#a98aff;font-size:14px;text-shadow:0 0 13px #a98aff88}
+.workspace-chip{
+ display:flex;align-items:center;gap:10px;padding:12px 12px;margin:0 2px 27px;
+ border:1px solid rgba(155,123,255,.13);border-radius:13px;
+ background:linear-gradient(110deg,rgba(129,88,220,.105),rgba(255,255,255,.018));
+}
+.workspace-chip b{display:block;font-size:9px;letter-spacing:1.35px;color:#d6c9f4}
+.workspace-chip small{display:block;font-size:8px;letter-spacing:1px;color:#77758e;margin-top:4px}
+.workspace-pulse{width:7px;height:7px;border-radius:50%;background:#8de2bd;box-shadow:0 0 10px #69d8a6;flex:none}
+.workspace-dots{margin-left:auto;color:#77718b;letter-spacing:2px;font-size:10px}
+.nav-caption{display:flex;align-items:center;gap:10px;padding:0 11px 10px;color:#69677c;font-size:8px;font-weight:750;letter-spacing:1.8px}
+.nav-caption>span{height:1px;flex:1;background:linear-gradient(90deg,rgba(155,123,255,.18),transparent)}
+.nav{display:grid;gap:5px}
+.nav button{
+ position:relative;display:flex;align-items:center;gap:12px;
+ min-height:47px;padding:7px 11px;border-radius:12px;
+ color:#89869d;background:transparent;border:1px solid transparent;
+ text-align:left;font-size:12px;font-weight:550;box-shadow:none;
+ transition:background .22s,border-color .22s,color .22s,transform .22s;
+}
+.nav button:before{display:none}
+.nav-icon{
+ width:30px;height:30px;display:grid;place-items:center;flex:none;
+ border-radius:9px;background:rgba(255,255,255,.035);
+ color:#9690ad;font-size:17px;transition:.22s;
+}
+.nav-label{flex:1}
+.nav-arrow{font-size:12px;color:#8e70d2;opacity:0;transform:translate(-4px,3px);transition:.2s}
+.nav button:hover{
+ color:#e3d9fa;background:rgba(155,123,255,.065);
+ border-color:rgba(155,123,255,.11);transform:translateX(2px);box-shadow:none;
+}
+.nav button:hover .nav-icon{color:#c4aaff;background:rgba(155,123,255,.13)}
+.nav button:hover .nav-arrow{opacity:.7;transform:translate(0,0)}
+.nav button.active{
+ color:#eee8ff;
+ background:rgba(255,255,255,.018);
+ border:1px solid rgba(174,139,255,.48);
+ box-shadow:inset 0 0 0 1px rgba(174,139,255,.035),0 0 13px rgba(137,91,231,.055);
+}
+.nav button.active .nav-icon{
+ color:#d6c4ff;
+ background:rgba(255,255,255,.035);
+ box-shadow:none;
+}
+.nav button.active .nav-arrow{opacity:1;transform:none;color:#c2a5ff}
+.nav-badge{
+ font-size:8px;font-weight:800;letter-spacing:.7px;color:#c6aaff;
+ border:1px solid rgba(173,130,255,.23);background:rgba(147,94,255,.10);
+ border-radius:5px;padding:3px 5px;
+}
+.ai-icon{color:#c19cff!important}
+.nav-divider{height:1px;background:linear-gradient(90deg,rgba(155,123,255,.17),rgba(255,255,255,.035),transparent);margin:12px 8px 16px}
+.secondary-caption{padding-bottom:8px}
+.side-bottom{margin-top:auto;display:grid;gap:13px}
+.side-status{
+ display:flex;align-items:center;gap:9px;padding:12px 11px;
+ background:rgba(255,255,255,.018);border:1px solid rgba(255,255,255,.05);border-radius:11px;
+}
+.status-orb{width:6px;height:6px;border-radius:50%;background:#73d9aa;box-shadow:0 0 9px #73d9aa;flex:none}
+.side-status b{display:block;color:#aaa6ba;font-size:9px;font-weight:600}
+.side-status small{display:block;color:#68667a;font-size:8px;margin-top:4px}
+.side-foot{display:flex;align-items:center;gap:9px;padding:12px 5px 1px;border-top:1px solid rgba(255,255,255,.055)}
+.foot-monogram{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#9c7aff,#6240c8);color:#fff;font-weight:800;font-size:12px;box-shadow:0 0 13px rgba(142,95,255,.2)}
+.side-foot b{display:block;font-size:9px;letter-spacing:1.1px;color:#c9c4d7}
+.side-foot small{display:block;color:#6d6a7e;font-size:8px;margin-top:3px}
+.foot-version{margin-left:auto;color:#5f5b70;font-size:8px;letter-spacing:1px}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .side{width:auto;padding:14px 14px 12px;gap:12px}
+ .brand{padding:2px 5px 8px}
+ .workspace-chip,.nav-caption,.nav-divider,.side-bottom{display:none}
+ .nav{display:flex;overflow:auto;gap:5px;padding-bottom:2px}
+ .nav button{min-width:max-content;min-height:40px;padding:5px 9px;gap:7px}
+ .nav-icon{width:25px;height:25px;font-size:14px}
+ .nav-arrow,.nav-badge{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand">
+  <div class="logo">N</div>
+  <div class="brand-copy"><b>NEXORA</b><small>PERSONAL WORKSPACE</small></div>
+  <span class="brand-mark">✦</span>
+ </div>
+ <div class="workspace-chip"><span class="workspace-pulse"></span><span><b>MEU WORKSPACE</b><small>AMBIENTE PESSOAL</small></span><span class="workspace-dots">•••</span></div>
+ <div class="nav-caption">MENU PRINCIPAL <span></span></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="dashboard"><span class="nav-icon">⌂</span><span class="nav-label">Visão geral</span><span class="nav-arrow">↗</span></button>
+  <button data-page="clients"><span class="nav-icon">♙</span><span class="nav-label">Clientes</span><span class="nav-arrow">↗</span></button>
+  <button data-page="projects"><span class="nav-icon">◫</span><span class="nav-label">Projetos</span><span class="nav-arrow">↗</span></button>
+  <button data-page="finance"><span class="nav-icon">⌁</span><span class="nav-label">Financeiro</span><span class="nav-arrow">↗</span></button>
+  <button data-page="agenda"><span class="nav-icon">▦</span><span class="nav-label">Agenda</span><span class="nav-arrow">↗</span></button>
+  <div class="nav-divider"></div>
+  <div class="nav-caption secondary-caption">INTELIGÊNCIA</div>
+  <button data-page="assistant"><span class="nav-icon ai-icon">✧</span><span class="nav-label">Assistente IA</span><span class="nav-badge">AI</span></button>
+ </nav>
+ <div class="side-bottom">
+  <div class="side-status"><span class="status-orb"></span><span><b>Seus dados estão locais</b><small>Salvos neste navegador</small></span></div>
+  <div class="side-foot"><span class="foot-monogram">N</span><span><b>NEXORA OS</b><small>Seu espaço de trabalho</small></span><span class="foot-version">01</span></div>
+ </div>
+</aside>
+<main>
+ <div class="top"><div><h1 id="pageTitle">Visão geral</h1><div class="sub" id="pageSub">Resumo da sua operação.</div></div><span class="pill">● SISTEMA PESSOAL</span></div>
+ <section id="dashboard" class="page">
+  <div class="hero">
+   <div><div class="hero-kicker">✦ Seu espaço de crescimento</div><h2>Transforme planos em resultados.</h2><p>Uma visão clara de clientes, entregas e desempenho do seu negócio.</p></div>
+   <button class="hero-action" onclick="go('projects')">＋ Novo projeto</button>
+  </div>
+  <div class="grid" id="metrics"></div>
+  <div class="dashboard-charts">
+   <div class="card chart-card"><div class="section-head"><div><h2>Visão financeira</h2><div class="muted" style="font-size:11px;margin-top:5px">Movimentações registradas</div></div><div class="chart-legend"><span><i class="legend-dot"></i>Receitas</span><span><i class="legend-dot" style="background:#6bceaf"></i>Despesas</span></div></div><div class="chart-wrap" id="revenueChart"></div><div class="chart-labels"><span>Registros anteriores</span><span>Mais recentes</span></div></div>
+   <div class="card chart-card"><div class="section-head"><div><h2>Portfólio de projetos</h2><div class="muted" style="font-size:11px;margin-top:5px">Distribuição por etapa</div></div><span class="tag">Status</span></div><div class="donut-area"><div class="donut" id="projectDonut"><div class="donut-center"><b id="projectTotal">0</b><small>PROJETOS</small></div></div><div class="legend-list" id="projectLegend"></div></div></div>
+  </div>
+  <div class="insight-row">
+   <div class="insight"><small>VALOR EM PROJETOS</small><b id="projectValue">R$ 0,00</b></div>
+   <div class="insight"><small>TAXA DE CONCLUSÃO</small><b id="completionRate">0%</b></div>
+   <div class="insight"><small>PRÓXIMO PASSO</small><b id="nextStep">Organize sua operação</b></div>
+  </div>
+  <div class="two section">
+   <div class="card"><div class="section-head"><h2>Projetos recentes</h2><button class="secondary" onclick="go('projects')">Ver todos</button></div><div class="list" id="dashProjects"></div></div>
+   <div class="card"><div class="section-head"><h2>Próximas tarefas</h2><button class="secondary" onclick="go('agenda')">Abrir agenda</button></div><div class="list" id="dashTasks"></div></div>
+  </div>
+ </section>
+ <section id="clients" class="page hidden">
+  <div class="card"><div class="section-head"><h2>Cadastrar cliente</h2></div><div class="form">
+   <div><label>Nome</label><input id="cName" placeholder="Nome do cliente"></div><div><label>Contato</label><input id="cContact" placeholder="E-mail ou telefone"></div>
+   <div><label>Serviço</label><select id="cService"><option>Site institucional</option><option>Landing page</option><option>Loja virtual</option><option>Manutenção</option><option>Outro</option></select></div><div><label>Valor combinado (R$)</label><input id="cValue" type="number" min="0" placeholder="1000"></div>
+  </div><div class="actions"><button onclick="addClient()">Salvar cliente</button></div></div>
+  <div class="section card"><div class="section-head"><h2>Seus clientes</h2><span class="muted" id="clientCount"></span></div><div class="list" id="clientList"></div></div>
+ </section>
+ <section id="projects" class="page hidden">
+  <div class="card"><h2>Novo projeto</h2><div class="form">
+   <div><label>Nome do projeto</label><input id="pName" placeholder="Site da empresa"></div><div><label>Cliente</label><select id="pClient"></select></div>
+   <div><label>Prazo</label><input id="pDue" type="date"></div><div><label>Status</label><select id="pStatus"><option>Planejamento</option><option>Desenvolvimento</option><option>Em revisão</option><option>Concluído</option></select></div>
+  </div><div class="actions"><button onclick="addProject()">Criar projeto</button></div></div>
+  <div class="section list" id="projectList"></div>
+ </section>
+ <section id="finance" class="page hidden">
+  <div class="grid" id="financeMetrics"></div>
+  <div class="card section"><h2>Lançamento financeiro</h2><div class="form">
+   <div><label>Descrição</label><input id="fDesc" placeholder="Ex.: criação de site"></div><div><label>Tipo</label><select id="fType"><option value="in">Receita</option><option value="out">Despesa</option></select></div>
+   <div><label>Valor (R$)</label><input id="fValue" type="number" min="0" placeholder="250"></div><div><label>Data</label><input id="fDate" type="date"></div>
+  </div><div class="actions"><button onclick="addFinance()">Adicionar lançamento</button></div></div>
+  <div class="card section"><h2>Histórico</h2><div class="list" id="financeList"></div></div>
+ </section>
+ <section id="agenda" class="page hidden">
+  <div class="card"><h2>Adicionar tarefa ou compromisso</h2><div class="form">
+   <div><label>Descrição</label><input id="tName" placeholder="Entregar primeira versão"></div><div><label>Data</label><input id="tDate" type="date"></div>
+  </div><div class="actions"><button onclick="addTask()">Adicionar à agenda</button></div></div>
+  <div class="card section"><h2>Minha agenda</h2><div class="list" id="taskList"></div></div>
+ </section>
+ <section id="assistant" class="page hidden">
+  <div class="card"><div class="section-head"><div><h2>Nexora AI</h2><div class="muted">Assistente com contexto do seu workspace</div></div><span class="tag orange">Integração pendente</span></div>
+   <div class="chat" id="chat"><div class="bubble bot">Olá! Posso ajudar a organizar seu negócio. Nesta versão, consigo gerar resumos locais usando os dados cadastrados. Para conversar com uma IA de verdade, precisaremos conectar um serviço de IA por um backend seguro.</div></div>
+   <div class="chatrow"><input id="chatInput" placeholder="Pergunte sobre seus clientes, projetos ou rotina..." onkeydown="if(event.key==='Enter')askAssistant()"><button onclick="askAssistant()">Enviar</button></div>
+   <p class="muted">Não coloque senhas, dados bancários ou informações sensíveis de clientes aqui.</p>
+  </div>
+  <div class="card section"><h2>Resumo rápido</h2><div id="aiSummary" class="muted"></div></div>
+ </section>
+</main>
+</div>
+<script>
+const defaults={clients:[],projects:[],finance:[],tasks:[]};
+let db=load();
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem('nexora-db')||'{}')}}catch(e){return {...defaults}}}
+function save(){localStorage.setItem('nexora-db',JSON.stringify(db));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function today(){return new Date().toISOString().slice(0,10)}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));let titles={dashboard:['Visão geral','Resumo da sua operação.'],clients:['Clientes','Relacionamentos e serviços.'],projects:['Projetos','Acompanhe cada entrega.'],finance:['Financeiro','Receitas, despesas e resultado.'],agenda:['Agenda','Prazos e tarefas pessoais.'],assistant:['Assistente IA','Seu apoio para decisões e organização.']};document.getElementById('pageTitle').textContent=titles[page][0];document.getElementById('pageSub').textContent=titles[page][1];render()}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+function addClient(){let name=cName.value.trim(),value=Number(cValue.value);if(!name||!Number.isFinite(value)||value<0)return alert('Informe um nome e um valor válido.');db.clients.push({id:crypto.randomUUID(),name,contact:cContact.value.trim(),service:cService.value,value,status:'Ativo'});['cName','cContact','cValue'].forEach(id=>document.getElementById(id).value='');save()}
+function addProject(){let name=pName.value.trim();if(!name)return alert('Informe o nome do projeto.');db.projects.push({id:crypto.randomUUID(),name,client:pClient.value||'Projeto interno',due:pDue.value,status:pStatus.value,progress:pStatus.value==='Concluído'?100:0});pName.value='';save()}
+function addFinance(){let desc=fDesc.value.trim(),value=Number(fValue.value);if(!desc||!Number.isFinite(value)||value<=0)return alert('Informe descrição e valor maior que zero.');db.finance.push({id:crypto.randomUUID(),desc,type:fType.value,value,date:fDate.value||today()});fDesc.value='';fValue.value='';save()}
+function addTask(){let name=tName.value.trim();if(!name)return alert('Informe a tarefa.');db.tasks.push({id:crypto.randomUUID(),name,date:tDate.value||today(),done:false});tName.value='';save()}
+function del(kind,id){if(confirm('Excluir este registro?')){db[kind]=db[kind].filter(x=>x.id!==id);save()}}
+function toggleTask(id){let t=db.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function statusProject(id,status){let p=db.projects.find(x=>x.id===id);if(p){p.status=status;p.progress=status==='Concluído'?100:status==='Em revisão'?85:status==='Desenvolvimento'?50:10}save()}
+function render(){
+ const income=db.finance.filter(x=>x.type==='in').reduce((a,x)=>a+x.value,0),expense=db.finance.filter(x=>x.type==='out').reduce((a,x)=>a+x.value,0),pending=db.tasks.filter(x=>!x.done).length;
+ const activeProjects=db.projects.filter(x=>x.status!=='Concluído').length;
+ const completed=db.projects.filter(x=>x.status==='Concluído').length;
+ const totalProjectValue=db.clients.reduce((a,c)=>a+Number(c.value||0),0);
+ const metricData=[['Clientes',db.clients.length,'♙','Relacionamentos ativos'],['Projetos em andamento',activeProjects,'◈',`${completed} entregues`],['Receita registrada',money(income),'↗',`Despesas ${money(expense)}`],['Tarefas pendentes',pending,'▦','Acompanhe seus prazos']];
+ document.getElementById('metrics').innerHTML=metricData.map(x=>`<div class="card metric-card"><div class="metric-top"><span>${x[0]}</span><span class="metric-icon">${x[2]}</span></div><div class="metric">${x[1]}</div><div class="metric-foot">${x[3]}</div></div>`).join('');
+ // Financial trend: actual recorded entries, in chronological order.
+ const recent=db.finance.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(-8);
+ const chart=document.getElementById('revenueChart');
+ if(!recent.length){chart.innerHTML='<div class="chart-empty">Adicione receitas ou despesas para visualizar seu gráfico.</div>';}
+ else{
+   const max=Math.max(1,...recent.map(x=>Number(x.value||0)));
+   const pts=(type)=>recent.map((x,i)=>{const v=x.type===type?Number(x.value||0):0;return `${30+i*(540/Math.max(1,recent.length-1))},${158-(v/max)*132}`}).join(' ');
+   const dots=(type,color)=>recent.map((x,i)=>{const v=x.type===type?Number(x.value||0):0;return `<circle cx="${30+i*(540/Math.max(1,recent.length-1))}" cy="${158-(v/max)*132}" r="3.5" fill="${color}" stroke="#171522" stroke-width="2"/>`}).join('');
+   const grid=[30,70,110,150].map(y=>`<line x1="25" y1="${y}" x2="580" y2="${y}" stroke="#ffffff" stroke-opacity=".07" stroke-dasharray="3 6"/>`).join('');
+   chart.innerHTML=`<svg viewBox="0 0 600 175" preserveAspectRatio="none">${grid}<polyline points="${pts('in')}" fill="none" stroke="#a58aff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/> <polyline points="${pts('out')}" fill="none" stroke="#6bceaf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots('in','#a58aff')}${dots('out','#6bceaf')}</svg>`;
+ }
+ const stages=['Planejamento','Desenvolvimento','Em revisão','Concluído'], colors=['#9d7cff','#6bceaf','#e5b66d','#5b5870'];
+ const counts=stages.map(st=>db.projects.filter(p=>p.status===st).length), total=db.projects.length;
+ let angle=0,segments=[];
+ counts.forEach((n,i)=>{const next=angle+(total?n/total*360:0);segments.push(`${colors[i]} ${angle}deg ${next}deg`);angle=next;});
+ document.getElementById('projectDonut').style.background=total?`conic-gradient(${segments.join(',')})`:'conic-gradient(#29253b 0deg 360deg)';
+ document.getElementById('projectTotal').textContent=total;
+ document.getElementById('projectLegend').innerHTML=stages.map((st,i)=>`<span><i style="background:${colors[i]}"></i>${st} <b style="color:#e8e4f7;margin-left:3px">${counts[i]}</b></span>`).join('');
+ document.getElementById('projectValue').textContent=money(totalProjectValue);
+ document.getElementById('completionRate').textContent=(total?Math.round(completed/total*100):0)+'%';
+ const nextTask=db.tasks.filter(t=>!t.done).sort((a,b)=>(a.date||'').localeCompare(b.date||''))[0];
+ document.getElementById('nextStep').textContent=nextTask?nextTask.name:'Tudo em dia';
+ document.getElementById('dashProjects').innerHTML=db.projects.slice(-4).reverse().map(p=>`<div class="item"><div><strong>${esc(p.name)}</strong><small>${esc(p.client)}</small></div><span class="tag ${p.status==='Concluído'?'green':''}">${esc(p.status)}</span></div>`).join('')||'<div class="empty">Nenhum projeto cadastrado.</div>';
+ document.getElementById('dashTasks').innerHTML=db.tasks.filter(x=>!x.done).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(0,5).map(t=>`<div class="item"><div><strong>${esc(t.name)}</strong><small>${esc(t.date||'Sem data')}</small></div><span class="tag orange">Pendente</span></div>`).join('')||'<div class="empty">Tudo em dia por aqui.</div>';
+ document.getElementById('clientCount').textContent=db.clients.length+' cadastrados';
+ document.getElementById('clientList').innerHTML=db.clients.map(c=>`<div class="item"><div><strong>${esc(c.name)}</strong><small>${esc(c.service)} · ${esc(c.contact||'Sem contato')}</small></div><div style="text-align:right"><strong>${money(c.value)}</strong><small><button class="danger" onclick="del('clients','${c.id}')">Excluir</button></small></div></div>`).join('')||'<div class="empty">Cadastre seu primeiro cliente.</div>';
+ document.getElementById('pClient').innerHTML='<option value="">Projeto interno</option>'+db.clients.map(c=>`<option>${esc(c.name)}</option>`).join('');
+ document.getElementById('projectList').innerHTML=db.projects.map(p=>`<div class="card"><div class="section-head"><div><strong>${esc(p.name)}</strong><div class="muted">${esc(p.client)} · ${esc(p.due||'Sem prazo')}</div></div><button class="danger" onclick="del('projects','${p.id}')">Excluir</button></div><label>Status do projeto</label><select onchange="statusProject('${p.id}',this.value)">${['Planejamento','Desenvolvimento','Em revisão','Concluído'].map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select><div class="bar"><span style="width:${p.progress}%"></span></div><small class="muted">${p.progress}% concluído</small></div>`).join('')||'<div class="empty">Nenhum projeto cadastrado.</div>';
+ document.getElementById('financeMetrics').innerHTML=[['Receitas',money(income)],['Despesas',money(expense)],['Saldo lançado',money(income-expense)]].map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="metric">${x[1]}</div></div>`).join('');
+ document.getElementById('financeList').innerHTML=db.finance.slice().reverse().map(f=>`<div class="item"><div><strong>${esc(f.desc)}</strong><small>${esc(f.date)}</small></div><div style="text-align:right"><strong style="color:${f.type==='in'?'var(--green)':'var(--red)'}">${f.type==='in'?'+':'−'} ${money(f.value)}</strong><small><button class="danger" onclick="del('finance','${f.id}')">Excluir</button></small></div></div>`).join('')||'<div class="empty">Nenhum lançamento financeiro.</div>';
+ document.getElementById('taskList').innerHTML=db.tasks.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(t=>`<div class="item"><div><strong style="${t.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(t.name)}</strong><small>${esc(t.date)}</small></div><div class="actions"><button class="secondary" onclick="toggleTask('${t.id}')">${t.done?'Reabrir':'Concluir'}</button><button class="danger" onclick="del('tasks','${t.id}')">Excluir</button></div></div>`).join('')||'<div class="empty">Sua agenda está vazia.</div>';
+ document.getElementById('aiSummary').innerHTML=`Você tem <b>${db.clients.length}</b> clientes, <b>${db.projects.filter(p=>p.status!=='Concluído').length}</b> projetos em andamento e <b>${pending}</b> tarefas pendentes. Receitas lançadas: <b>${money(income)}</b>; despesas: <b>${money(expense)}</b>.`;
+}
+function askAssistant(){let input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;let chat=document.getElementById('chat');chat.insertAdjacentHTML('beforeend',`<div class="bubble user">${esc(q)}</div>`);input.value='';let answer=localAnswer(q);chat.insertAdjacentHTML('beforeend',`<div class="bubble bot">${answer}</div>`);chat.scrollTop=chat.scrollHeight}
+function localAnswer(q){let s=q.toLowerCase(),active=db.projects.filter(p=>p.status!=='Concluído'),todo=db.tasks.filter(t=>!t.done),income=db.finance.filter(f=>f.type==='in').reduce((a,x)=>a+x.value,0),expense=db.finance.filter(f=>f.type==='out').reduce((a,x)=>a+x.value,0);
+ if(/cliente/.test(s))return `Você cadastrou <b>${db.clients.length}</b> clientes. ${db.clients.map(c=>esc(c.name)+' ('+esc(c.service)+')').join(', ')||'Ainda não há clientes cadastrados.'}`;
+ if(/projeto/.test(s))return `Há <b>${active.length}</b> projetos não concluídos: ${active.map(p=>esc(p.name)+' — '+esc(p.status)).join('; ')||'nenhum no momento'}.`;
+ if(/tarefa|agenda|prazo/.test(s))return `Você tem <b>${todo.length}</b> tarefas pendentes: ${todo.map(t=>esc(t.name)+' ('+esc(t.date)+')').join('; ')||'nenhuma'}.`;
+ if(/finance|dinheiro|receita|despesa|lucro|saldo/.test(s))return `Com base nos lançamentos registrados: receitas <b>${money(income)}</b>, despesas <b>${money(expense)}</b> e saldo <b>${money(income-expense)}</b>.`;
+ return `Posso consultar os dados cadastrados. Experimente perguntar sobre <b>clientes</b>, <b>projetos</b>, <b>tarefas</b> ou <b>financeiro</b>. Para responder perguntas abertas e planejar estratégias, precisamos conectar uma API de IA por um servidor seguro.`;
+}
+render();
+</script>
+
+<script>
+(() => {
+  if (!window.nexoraDesktop) return;
+  const style = document.createElement("style");
+  style.textContent = `
+    #nexora-update-wrap{position:fixed;right:18px;top:14px;z-index:99999;display:flex;align-items:center;gap:9px;font:12px system-ui;color:#d9deea}
+    #nexora-update-status{max-width:260px;opacity:.9;text-align:right}
+    #nexora-update-btn{border:1px solid #3b4560;background:#171d2b;color:#f4f6fb;border-radius:9px;padding:9px 12px;font-weight:600;cursor:pointer}
+    #nexora-update-btn:hover{background:#222c40}
+    #nexora-update-btn:disabled{opacity:.55;cursor:wait}
+  `;
+  document.head.appendChild(style);
+  const wrap = document.createElement("div");
+  wrap.id = "nexora-update-wrap";
+  wrap.innerHTML = '<span id="nexora-update-status">Aplicativo instalado</span><button id="nexora-update-btn" type="button">Verificar atualização</button>';
+  document.body.appendChild(wrap);
+  const button = document.getElementById("nexora-update-btn");
+  const status = document.getElementById("nexora-update-status");
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    status.textContent = "Verificando...";
+    const result = await window.nexoraDesktop.checkForUpdates();
+    if (result && result.status === "dev") status.textContent = "Disponível na versão instalada.";
+    else if (result && result.status === "error") status.textContent = result.message;
+    else if (result && result.status === "checking") status.textContent = result.message;
+    else status.textContent = "Verificação iniciada...";
+    setTimeout(() => { button.disabled = false; }, 2500);
+  });
+  window.nexoraDesktop.onUpdateStatus(({status: state, detail}) => {
+    status.textContent = detail || state;
+    if (state === "current" || state === "error" || state === "downloaded") button.disabled = false;
+  });
+})();
+</script>
+
+</body></html>
