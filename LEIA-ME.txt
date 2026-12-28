@@ -1,0 +1,29 @@
+NEXORA OS — GERAR INSTALADOR WINDOWS
+
+Este projeto já contém o HTML do Nexora e a configuração do aplicativo Electron.
+O instalador EXE será compilado por um computador Windows na nuvem do GitHub.
+Assim, você não precisa instalar Node.js nem executar comandos no seu PC.
+
+PASSOS
+
+1. Entre em https://github.com e crie uma conta, se ainda não tiver.
+2. Crie um repositório novo chamado nexora-os.
+   Para facilitar, deixe-o PUBLIC (público). Não coloque dados reais de clientes nele.
+3. Na página do repositório, use Add file > Upload files.
+4. Extraia este ZIP no seu PC e envie TODOS os arquivos e pastas que estão dentro dele.
+   Importante: inclua também a pasta oculta .github.
+5. Clique em Commit changes.
+6. Abra a aba Actions do repositório.
+7. Escolha "Gerar instalador Windows" e clique em Run workflow.
+8. Quando terminar, abra a execução concluída e baixe o artefato
+   "NexoraOS-Instalador-Windows". Dentro dele estará o instalador .exe.
+
+OBSERVAÇÕES IMPORTANTES
+
+- O arquivo .exe não está dentro deste ZIP; ele será criado pela execução do workflow.
+- O botão de atualização dentro do aplicativo só funcionará depois que configurarmos
+  a publicação de versões no GitHub Releases. Esta primeira etapa gera o instalador.
+- O armazenamento do app é local ao perfil do aplicativo. Os dados do Chrome/Edge
+  não são importados automaticamente. Faça backup antes de migrar.
+- Não envie para um repositório público dados de clientes, backups ou informações privadas.
+- O código atual mantém o assistente local existente; não adiciona uma IA online.
